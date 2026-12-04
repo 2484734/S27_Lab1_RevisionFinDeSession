@@ -31,6 +31,7 @@ namespace RevisionFinDeSession.Controllers
         // GET: Projets/Create
         public IActionResult Create()
         {
+
             return View();
         }
 
@@ -41,6 +42,7 @@ namespace RevisionFinDeSession.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name")] Project projet)
         {
+            
             if (ModelState.IsValid)
             {
                 _context.Add(projet);

@@ -1,7 +1,7 @@
 ﻿@model RevisionFinDeSession.Models.MyTask
 
 @{
-    ViewData["Title"] = @Locals["Create"];
+	ViewData["Title"] = @Locals["Create"];
 }
 
 <h1>@Locals["Create"]</h1>
@@ -9,30 +9,40 @@
 <h4>@Locals["Task"]</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Comments" class="control-label"></label>
-                <textarea asp-for="Comments" class="form-control" style="height:200px"></textarea>
-                <span asp-validation-for="Comments" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="@Locals["Create"]" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+	<div class="col-md-4">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="form-group">
+				<label asp-for="Name" class="control-label"></label>
+				<input asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="Comments" class="control-label"></label>
+				<textarea asp-for="Comments" class="form-control" style="height:200px"></textarea>
+				<span asp-validation-for="Comments" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="ProjetId" class="control-label">Projects</label>
+				<select asp-for="ProjetId" class="form-control" asp-items="ViewBag.ProjetId">
+					<option value="">Choisir un projet</option>
+				</select>
+				<span asp-validation-for="ProjetId" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<input type="submit" value="@Locals["Create"]" class="btn btn-primary" />
+			</div>
+
+		</form>
+	</div>
 </div>
 
 <div>
-    <a asp-action="Index">@Locals["BackToList"]</a>
+	<a asp-action="Index">@Locals["BackToList"]</a>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
 }

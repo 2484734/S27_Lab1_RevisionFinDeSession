@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
+using RevisionFinDeSession.ViewModels;
 
 namespace RevisionFinDeSession.Controllers
 {
@@ -18,13 +19,16 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            var myTasks = await _context.MyTasks
+                .Include(t => t.Projet)
+                .ToListAsync();
             return View(myTasks);
         }
 
         // GET: Taches/Create
         public IActionResult Create()
         {
+            ViewBag.ProjetId = new SelectList(_context.Projects, "Id", "Name");
             return View();
         }
 
@@ -41,6 +45,7 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewBag.ProjetId = new SelectList(_context.Projects, "Id", "Name", tache.ProjetId);
             return View(tache);
         }
 
@@ -50,9 +55,9 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
-        
+
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
-        
-        
+
+
     }
 }

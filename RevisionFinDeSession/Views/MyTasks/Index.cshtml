@@ -41,6 +41,9 @@
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+            <th>
+                Projet
+            </th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -64,6 +67,9 @@
 
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+                <td>
+                    @Html.DisplayFor(modelItem => item.Projet.Name)
+                </td>
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>

@@ -7,8 +7,8 @@ namespace RevisionFinDeSession.Models
     {
         public int Id { get; set; }
         [DisplayName("Name")]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
-        public List<MyTask> Tasks { get; set; }
+        public List<MyTask>? Tasks { get; set; }
     }
 }
