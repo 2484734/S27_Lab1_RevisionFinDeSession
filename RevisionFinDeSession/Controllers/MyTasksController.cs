@@ -61,7 +61,7 @@ namespace RevisionFinDeSession.Controllers
             MyTask? t = await _context.MyTasks.FindAsync(id);
             if (t == null)
             {
-                return NotFound("Could not find task with id : " + id);
+                return NotFound();
             }
             t.CompletionDate = DateTime.Today;
             await _context.SaveChangesAsync();
@@ -70,7 +70,19 @@ namespace RevisionFinDeSession.Controllers
 
         }
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            MyTask? t = await _context.MyTasks.FindAsync(id);
+            if (t == null)
+            {
+                return NotFound();
+            }
 
+            _context.Remove(t);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
 
     }
 }

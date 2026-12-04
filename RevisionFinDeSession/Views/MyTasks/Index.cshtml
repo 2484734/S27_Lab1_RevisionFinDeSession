@@ -9,14 +9,17 @@
                 // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
                 // #D3D3D3 pour les lignes impaires
                 // #E4E4E4 pour les lignes paires
-                $("table tr").even().css("background-color", "#E4E4E4");
-                $("table tr").odd().css("background-color", "#D3D3D3");
+                function updateRowColors() {
+                    $("table tbody tr:even").css("background-color", "#E4E4E4");
+                    $("table tbody tr:odd").css("background-color", "#D3D3D3");
+                }
 
 
 
                 // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
                 // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
                 // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+
         $(".complete").on("click", function () {
             // Représente le bouton sur lequel l'utilisateur a cliqué
             const bouton = $(this);
@@ -41,8 +44,20 @@
                 // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
                 // Note: Il faut également retirer le <tr> de la table
                 // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+                updateRowColors();
 
-     
+                $(".delete").on("click", function() {
+                    const bouton = $(this);
+
+                    const id = bouton.attr("taskId");
+
+                    $.get("@Url.Action("Delete", "MyTasks")", { id: id }, function() {
+
+                        bouton.closest("tr").remove();
+                        updateRowColors();
+                    })
+                })
+
     </script>
 }
 
