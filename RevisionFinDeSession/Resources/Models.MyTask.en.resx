@@ -123,7 +123,22 @@
   <data name="CompletionDate" xml:space="preserve">
     <value>Completed On</value>
   </data>
+  <data name="ErrorMessageComments" xml:space="preserve">
+    <value>A comment needs to contain between {2}-{1} characters.</value>
+  </data>
+  <data name="ErrorMessageCommentsRequired" xml:space="preserve">
+    <value>The Comments field is required.</value>
+  </data>
+  <data name="ErrorMessageName" xml:space="preserve">
+    <value>The name needs to contain between {2}-{1} characters.</value>
+  </data>
+  <data name="ErrorMessageNameRequired" xml:space="preserve">
+    <value>The Name field is required.</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
   </data>
 </root>

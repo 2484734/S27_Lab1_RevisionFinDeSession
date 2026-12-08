@@ -64,22 +64,24 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">@Locals["Create New"]</a>
+    <a asp-action="Create">@Locals["CreateNew"]</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                @Locals["Name"]
             </th>
             <th>
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
             <th>
-                Projet
+                @Locals["Project"]
             </th>
-            <th>Actions</th>
+            <th>
+                @Locals["Actions"]
+            </th>
         </tr>
     </thead>
     <tbody>

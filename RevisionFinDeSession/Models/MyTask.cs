@@ -13,9 +13,11 @@ namespace RevisionFinDeSession.Models
         [ForeignKey("ProjetId")]
         public Project? Projet { get; set; }
 
-        [StringLength(64, MinimumLength = 4, ErrorMessage = "Le nom doit contenir entre {2}-{1} caractères.")]
+        [StringLength(64, MinimumLength = 4, ErrorMessage = "ErrorMessageName")]
+        [Required(ErrorMessage = "ErrorMessageNameRequired")]
         public string Name { get; set; }
-        [StringLength(1024, MinimumLength = 10, ErrorMessage = "Un commentaire doit faire entre {2}-{1} caractères.")]
+        [StringLength(1024, MinimumLength = 10, ErrorMessage = "ErrorMessageComments")]
+        [Required(ErrorMessage = "ErrorMessageCommentsRequired")]
         public string Comments { get; set; }
         public DateTime? CompletionDate { get; set; }
 
